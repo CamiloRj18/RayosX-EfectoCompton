@@ -1,0 +1,83 @@
+/* All keyframe animations and transitions */
+
+@keyframes photonTravel {
+  from { transform: translateX(-120px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  to   { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes inkSplash {
+  0%   { opacity: 1; transform: scale(0) rotate(var(--splash-angle, 0deg)); }
+  60%  { opacity: 0.8; transform: scale(1) rotate(var(--splash-angle, 0deg)); }
+  100% { opacity: 0; transform: scale(1.2) rotate(var(--splash-angle, 0deg)); }
+}
+
+@keyframes electronRecoil {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(var(--recoil-x, 40px), var(--recoil-y, 20px)); opacity: 0.3; }
+}
+
+@keyframes typewriter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dotStream {
+  0%   { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(var(--dot-travel, 200px)); opacity: 0.2; }
+}
+
+@keyframes bremsPulse {
+  0%   { opacity: 0; stroke-dashoffset: 80; }
+  40%  { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes moduleReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marginNote {
+  from { opacity: 0; letter-spacing: 0.08em; }
+  to   { opacity: 1; letter-spacing: 0.02em; }
+}
+
+@keyframes waveScroll {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -60; }
+}
+
+/* Transition presets */
+:root {
+  --transition-snap:   80ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-gentle: 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow:   600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.module-panel {
+  animation: moduleReveal 420ms var(--transition-gentle) both;
+}
+
+.annotation {
+  animation: marginNote 600ms 200ms var(--transition-slow) both;
+}
+
+.readout-value {
+  transition: color var(--transition-gentle);
+}
+
+.nav-link {
+  transition: letter-spacing var(--transition-snap),
+              color var(--transition-snap);
+}
+
+.slider-track input[type="range"] {
+  transition: box-shadow var(--transition-snap);
+}

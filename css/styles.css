@@ -1,0 +1,433 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ─── Custom properties ─────────────────────────────────────────── */
+:root {
+  --color-paper:       #f5f0e8;
+  --color-paper-dark:  #ede8dc;
+  --color-ink:         #1a1410;
+  --color-rust:        #8b2e0f;
+  --color-verdigris:   #2d6b5e;
+  --color-brass:       #b8860b;
+  --color-annotation:  #6b5d4f;
+  --color-border:      #c4b89a;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+  --font-body:    'Libre Baskerville', Georgia, serif;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Paper grain filter (applied via pseudo-element) ───────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  filter: url(#paper-grain);
+  background: var(--color-paper);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ─── Hidden SVG filter ─────────────────────────────────────────── */
+#svg-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ─── Masthead ───────────────────────────────────────────────────── */
+#masthead {
+  border-bottom: 2px solid var(--color-ink);
+  padding: 24px 48px 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+#masthead::after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: 4px;
+  left: 48px;
+  right: 48px;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.masthead-journal {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-annotation);
+}
+
+.masthead-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.masthead-vol {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-annotation);
+  margin-left: auto;
+}
+
+/* ─── Main layout ────────────────────────────────────────────────── */
+#app-layout {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  min-height: calc(100vh - 80px);
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Left column ────────────────────────────────────────────────── */
+#sidebar {
+  border-right: 1px solid var(--color-border);
+  padding: 40px 36px 40px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* Navigation */
+#module-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: 20px;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-annotation);
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.nav-link:hover {
+  color: var(--color-rust);
+  letter-spacing: 0.03em;
+}
+
+.nav-link.active {
+  color: var(--color-ink);
+  font-style: italic;
+}
+
+.nav-link .nav-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-border);
+  min-width: 20px;
+}
+
+.nav-link.active .nav-num {
+  color: var(--color-rust);
+}
+
+/* Module description */
+#module-desc {
+  border-left: 3px solid var(--color-rust);
+  padding-left: 16px;
+}
+
+#module-desc h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+#module-desc p {
+  font-size: 13px;
+  color: var(--color-annotation);
+  line-height: 1.7;
+}
+
+/* Historical note */
+#historical-note {
+  background: var(--color-paper-dark);
+  border: 1px solid var(--color-border);
+  padding: 16px 18px;
+  box-shadow: inset 0 2px 4px rgba(26,20,16,0.06);
+}
+
+#historical-note .note-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  margin-bottom: 8px;
+  display: block;
+}
+
+#historical-note p {
+  font-size: 12px;
+  color: var(--color-annotation);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* Formula panel */
+#formula-panel {
+  border: 1px solid var(--color-border);
+  background: var(--color-paper-dark);
+  padding: 18px 20px;
+  box-shadow: inset 0 2px 6px rgba(26,20,16,0.07),
+              inset 0 -1px 2px rgba(26,20,16,0.04);
+}
+
+#formula-panel .panel-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-annotation);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.formula-block {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formula-block.visible { display: flex; }
+
+.formula-line {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+.formula-line .formula-label {
+  color: var(--color-annotation);
+  font-size: 10px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.formula-line .formula-eq {
+  color: var(--color-rust);
+}
+
+/* Controls inside sidebar */
+#controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.control-label span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-rust);
+  font-weight: 400;
+}
+
+/* Slider with tick marks */
+.slider-track {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.slider-track input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--color-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.slider-track input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
+  box-shadow: 0 0 0 1px var(--color-ink);
+  cursor: pointer;
+}
+
+.slider-track input[type="range"]:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--color-rust);
+}
+
+.tick-marks {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.tick-marks span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-annotation);
+}
+
+/* ─── Right column ───────────────────────────────────────────────── */
+#canvas-col {
+  padding: 40px 48px 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Canvas wrapper */
+#canvas-wrapper {
+  position: relative;
+  background: var(--color-paper-dark);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    inset 0 2px 8px rgba(26,20,16,0.08),
+    inset 0 -1px 3px rgba(26,20,16,0.05);
+  overflow: hidden;
+}
+
+#main-canvas {
+  display: block;
+  width: 100%;
+  height: 420px;
+}
+
+/* Marginalia annotations */
+.annotation {
+  position: absolute;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--color-annotation);
+  max-width: 130px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.annotation::before {
+  content: '—';
+  font-style: normal;
+  margin-right: 4px;
+  color: var(--color-border);
+}
+
+/* ─── Instrument readouts ────────────────────────────────────────── */
+#readout-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.instrument {
+  background: var(--color-paper-dark);
+  border: 1px solid var(--color-border);
+  padding: 14px 16px;
+  box-shadow: inset 0 2px 5px rgba(26,20,16,0.07);
+  position: relative;
+}
+
+.instrument::before {
+  content: '';
+  position: absolute;
+  top: 4px; left: 4px; right: 4px; bottom: 4px;
+  border: 1px solid var(--color-border);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.instrument-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-annotation);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.instrument-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1;
+  display: block;
+}
+
+.instrument-unit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-brass);
+  margin-top: 4px;
+  display: block;
+}
+
+/* ─── Module sections (shown/hidden) ────────────────────────────── */
+.module-section { display: none; }
+.module-section.active { display: contents; }
+
+/* Controls panel visibility per module */
+.module-controls { display: none; }
+.module-controls.active { display: flex; flex-direction: column; gap: 20px; }
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-paper-dark); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 0; }

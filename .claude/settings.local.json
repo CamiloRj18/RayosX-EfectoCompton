@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api *)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(mkdir -p css js)",
+      "Read(//c/c/Users/CAMI/Desktop/**)",
+      "Bash(node --input-type=module)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(node --input-type=module --experimental-vm-modules /c/Users/CAMI/Desktop/SimuladorYepes/js/canvas.js)",
+      "Bash(node -e \"require\\('fs'\\).readFileSync\\('/c/Users/CAMI/Desktop/SimuladorYepes/js/canvas.js','utf8'\\)\")",
+      "Bash(node --check \"C:/Users/CAMI/Desktop/SimuladorYepes/js/physics.js\")",
+      "Bash(node --check \"C:/Users/CAMI/Desktop/SimuladorYepes/js/canvas.js\")",
+      "Bash(node --check \"C:/Users/CAMI/Desktop/SimuladorYepes/js/ui.js\")",
+      "Bash(node --check \"C:/Users/CAMI/Desktop/SimuladorYepes/js/main.js\")",
+      "Bash(node --check \"/c/Users/CAMI/Desktop/SimuladorYepes/js/canvas.js\")",
+      "Bash(node --check \"/c/Users/CAMI/Desktop/SimuladorYepes/js/ui.js\")",
+      "Bash(node --check \"/c/Users/CAMI/Desktop/SimuladorYepes/js/main.js\")",
+      "Bash(node --check \"/c/Users/CAMI/Desktop/SimuladorYepes/js/physics.js\")",
+      "Bash(awk -F: '{print $2, $3}')"
+    ]
+  }
+}
